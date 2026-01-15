@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maabis Home Decor</title>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#111827;
+      --muted:#94a3b8;
+      --accent:#22c55e;
+      --primary:#2563eb;
+      --text:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto;
+      background:var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:20px;
+      background:#020617;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    header h1{margin:0;font-size:1.3rem}
+    .contact a{color:var(--accent);text-decoration:none;font-weight:600}
+
+    .container{max-width:1100px;margin:auto;padding:24px}
+
+    .about{
+      background:var(--card);
+      padding:20px;
+      border-radius:16px;
+      margin-bottom:24px;
+    }
+
+    .about h2{margin-top:0}
+
+    .actions-top{
+      display:flex;gap:12px;flex-wrap:wrap;margin-top:12px
+    }
+    .btn{
+      padding:10px 16px;
+      border-radius:12px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      text-decoration:none;
+      display:inline-block;
+    }
+    .btn-primary{background:var(--primary);color:white}
+    .btn-whatsapp{background:#25D366;color:#052e16}
+
+    .uploader{
+      background:var(--card);
+      border:1px dashed #334155;
+      border-radius:16px;
+      padding:20px;
+      margin-bottom:24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .uploader input{display:none}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:16px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      border:1px solid #1f2937;
+    }
+    .thumb{aspect-ratio:4/3;background:#020617}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .content{padding:14px}
+    .title{font-weight:700;margin:0 0 6px}
+    .price{color:var(--accent);font-weight:700}
+    .actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+    .btn-order{background:var(--primary);color:white}
+    .btn-remove{background:#334155;color:#e5e7eb}
+
+    footer{
+      text-align:center;
+      padding:20px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Maabis Home Decor</h1>
+  <div class="contact">
+    📞 <a href="tel:+23276995984">+232 7699 5984</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="about">
+    <h2>About Me</h2>
+    <p>
+      Welcome to Maabis Home Decor.Our focus is making your home as futuristic as possible ,from bed frames ,closet , to kitchen cabinets and many more 
+    </p>
+    <div class="actions-top">
+      <a class="btn btn-primary" href="tel:+23276995984">Call Me</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/23276995984" target="_blank">WhatsApp Me</a>
+    </div>
+  </section>
+
+  <section class="uploader">
+    <p>Upload your work (images only – demo version).</p>
+    <label class="btn btn-primary" for="fileInput">Upload Work</label>
+    <input id="fileInput" type="file" accept="image/*" multiple />
+  </section>
+
+  <section class="grid" id="grid"></section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Abdul Portfolio Shop · Contact: +232 7699 5984
+</footer>
+
+<script>
+  const grid = document.getElementById('grid');
+  const input = document.getElementById('fileInput');
+  const year = document.getElementById('year');
+  year.textContent = new Date().getFullYear();
+
+  function createCard(src, name){
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="thumb"><img src="${src}" alt="${name}"></div>
+      <div class="content">
+        <p class="title">${name}</p>
+        <p class="price">Price on request</p>
+        <div class="actions">
+          <a class="btn btn-order" href="https://wa.me/23276995984?text=I%20want%20to%20order%20${encodeURIComponent(name)}" target="_blank">Order Now</a>
+          <button class="btn btn-remove">Remove</button>
+        </div>
+      </div>`;
+    card.querySelector('.btn-remove').onclick = () => card.remove();
+    return card;
+  }
+
+  input.addEventListener('change', () => {
+    [...input.files].forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const card = createCard(e.target.result, file.name);
+        grid.prepend(card);
+      };
+      reader.readAsDataURL(file);
+    });
+    input.value = '';
+  });
+</script>
+
+</body>
+</html>
